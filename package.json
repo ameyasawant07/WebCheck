@@ -1,0 +1,29 @@
+{
+  "name": "webcheck-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebCheck — Complete Website Quality Auditor (Full-Stack TypeScript)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build:backend": "npm run build --workspace=backend",
+    "build:frontend": "npm run build --workspace=frontend",
+    "build": "npm run build:backend && npm run build:frontend",
+    "test": "npm run test --workspace=backend && npm run test --workspace=frontend",
+    "lint": "npm run lint --workspace=backend && npm run lint --workspace=frontend"
+  },
+  "keywords": [
+    "website-auditor",
+    "seo",
+    "accessibility",
+    "performance",
+    "broken-links",
+    "quality-checker"
+  ],
+  "author": "WebCheck Team",
+  "license": "MIT"
+}

@@ -3,6 +3,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 import dotenv from 'dotenv';
 import { healthRouter } from './routes/health.js';
+import { scanRouter } from './routes/scan.js';
+import { historyRouter } from './routes/history.js';
+import { reportRouter } from './routes/report.js';
 
 dotenv.config();
 
@@ -10,20 +13,27 @@ export function createApp(): Express {
   const app = express();
 
   // Security Middleware
-  app.use(helmet());
+  app.use(
+    helmet({
+      contentSecurityPolicy: false, // allow local report rendering
+    })
+  );
   app.use(
     cors({
-      origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+      origin: true,
       credentials: true,
     })
   );
 
   // Body Parsing
-  app.use(express.json({ limit: '5mb' }));
-  app.use(express.urlencoded({ extended: true }));
+  app.use(express.json({ limit: '10mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-  // Routes
+  // API Routes
   app.use('/api/health', healthRouter);
+  app.use('/api/scan', scanRouter);
+  app.use('/api/scans', historyRouter);
+  app.use('/api/report', reportRouter);
 
   // Fallback 404 handler
   app.use((_req, res) => {
